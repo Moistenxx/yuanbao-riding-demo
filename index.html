@@ -2045,8 +2045,23 @@ const StudioData = (() => {
 })();
 
 </script>
-  <script>
-(() => {
+  <script src="./shared/client.js"></script>
+<script>
+(async () => {
+  const shared = location.protocol !== 'file:';
+  const sharedSeed = DemoStore.createInitialState();
+  sharedSeed.account.hours = sharedSeed.account.outdoor = 1;
+  const online = shared ? sharedStore(StudioData.normalize(sharedSeed), false) : null;
+  if (online) {
+    try { await online.start(); }
+    catch (error) {
+      const status = document.createElement('p');
+      status.setAttribute('role', 'alert');
+      status.style.cssText = 'padding:24px;font:16px system-ui';
+      status.textContent = error.message.includes('管理') ? error.message : '共享服务暂时无法连接，请稍后刷新。';
+      document.body.replaceChildren(status); return;
+    }
+  }
   const STORAGE_KEY = StudioData.key;
   const shown = StudioData.shown;
   const $app = document.getElementById('app');
@@ -2085,7 +2100,7 @@ const StudioData = (() => {
   }
 
   function readState() {
-    try { return StudioData.read(); }
+    try { return online ? online.read() : StudioData.read(); }
     catch (_) { return createDemoState(); }
   }
 
@@ -2122,8 +2137,8 @@ const StudioData = (() => {
       <div class="presentation__rule"></div>
       <div class="presentation__caption">推荐体验顺序</div>
       <div class="journey"><span>01 咨询套餐</span>${icon('arrow-right')}<span>02 提交预约</span>${icon('arrow-right')}<span>03 查看预约记录</span></div>
-      <p class="presentation__small">元宝马场 H5 演示。课程价格和活动名额均为样例。演示预约保存在当前浏览器。</p>
-      <button type="button" class="reset-link" data-action="reset">重置演示数据</button>
+      <p class="presentation__small">元宝马场 H5 演示。课程价格和活动名额均为样例。${online ? '预约提交后，马场工作台可查看。' : '演示预约保存在当前浏览器。'}</p>
+      ${online ? '' : '<button type="button" class="reset-link" data-action="reset">重置演示数据</button>'}
     </aside>`;
   }
 
@@ -2634,7 +2649,7 @@ const StudioData = (() => {
         <p class="ride-benefit__note">室内和室外权益分别计算，马场确认预约后扣减对应余额。</p>
       </section>
       <section class="section" style="margin-left:0;margin-right:0"><div class="section-header"><div><div class="eyebrow">MY BOOKINGS</div><h3>我的预约</h3></div><button type="button" class="text-button" data-action="open" data-screen="booking">去预约 ${icon('chevron-right')}</button></div>${mine.length ? `<div class="list">${mine.map(item => bookingItem(item)).join('')}</div>` : '<div class="muted-empty">还没有预约记录。选一个时间，开启下一次骑行。</div>'}</section>
-      <section class="section" style="margin-left:0;margin-right:0"><div class="section-header"><div><div class="eyebrow">COURSE RECORD</div><h3>套餐与充值记录</h3></div></div>${purchases.length ? `<div class="list">${purchases.map(item => `<div class="list-item"><div><strong>${esc(item.title)}</strong><small>${dateText(item.date)} · ${item.payment === 'offline' ? '线下登记' : '演示记录'}</small></div><div class="list-item__right"><b>${item.payment === 'wallet' ? `${currency(item.price)}（余额）` : currency(item.amount)}</b></div></div>`).join('')}</div>` : '<div class="muted-empty">暂无购课或充值记录。</div>'}</section><div class="disclaimer">${icon('info')}<span>本页所有数据仅保存在当前浏览器，用于演示。</span></div></div>`;
+      <section class="section" style="margin-left:0;margin-right:0"><div class="section-header"><div><div class="eyebrow">COURSE RECORD</div><h3>套餐与充值记录</h3></div></div>${purchases.length ? `<div class="list">${purchases.map(item => `<div class="list-item"><div><strong>${esc(item.title)}</strong><small>${dateText(item.date)} · ${item.payment === 'offline' ? '线下登记' : '演示记录'}</small></div><div class="list-item__right"><b>${item.payment === 'wallet' ? `${currency(item.price)}（余额）` : currency(item.amount)}</b></div></div>`).join('')}</div>` : '<div class="muted-empty">暂无购课或充值记录。</div>'}</section><div class="disclaimer">${icon('info')}<span>本页用于马场预约演示。</span></div></div>`;
   }
 
   function renderBookingDetail() {
@@ -2855,24 +2870,26 @@ const StudioData = (() => {
     const form = event.target.closest('[data-form]');
     if (!form) return;
     event.preventDefault();
+    if (form.dataset.sending) return;
+    form.dataset.sending = '1';
     const values = Object.fromEntries(new FormData(form).entries());
     try {
       if (form.dataset.form === 'booking') {
-        state = await StudioData.update(current => DemoStore.requestBooking(current, values));
+        state = online ? await online.command('booking', [values]) : await StudioData.update(current => DemoStore.requestBooking(current, values));
         navigate('profile');
         openSupport('预约申请已提交', '请主动添加客服或致电，确认马匹、教练和骑行安排。');
       } else if (form.dataset.form === 'activity-signup') {
-        state = await StudioData.update(current => DemoStore.joinActivity(current, form.dataset.id, values));
+        state = online ? await online.command('signup', [form.dataset.id, values]) : await StudioData.update(current => DemoStore.joinActivity(current, form.dataset.id, values));
         form.closest('dialog').close();
         rerenderInPlace();
         openSupport('活动报名成功', '请添加客服，了解集合安排和活动详情。');
       } else if (form.dataset.form === 'identity') {
-        state = await StudioData.update(current => DemoStore.setIdentity(current, values));
+        state = online ? await online.command('identity', [values]) : await StudioData.update(current => DemoStore.setIdentity(current, values));
         form.closest('dialog').close();
         rerenderInPlace();
         showToast('演示身份已保存');
       } else if (form.dataset.form === 'recharge') {
-        state = await StudioData.update(current => DemoStore.recharge(current, Number(event.submitter?.value)));
+        state = online ? await online.command('recharge', [Number(event.submitter?.value)]) : await StudioData.update(current => DemoStore.recharge(current, Number(event.submitter?.value)));
         form.closest('dialog').close();
         rerenderInPlace();
         showToast('充值成功，余额和赠送马豆已到账');
@@ -2881,10 +2898,11 @@ const StudioData = (() => {
       const feedback = form.querySelector('[data-form-error]');
       if (feedback) { feedback.textContent = error.message; feedback.focus(); }
       else showToast(error.message || '提交未完成，请检查填写内容');
-    }
+    } finally { delete form.dataset.sending; }
   });
 
   let pendingSync = false;
+  window.addEventListener('shared-update', () => window.dispatchEvent(new StorageEvent('storage', {key:STORAGE_KEY}))); 
   document.addEventListener('close', () => {
     if (!pendingSync || document.querySelector('dialog[open]')) return;
     pendingSync = false;

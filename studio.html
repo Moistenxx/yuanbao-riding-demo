@@ -624,10 +624,25 @@ const StudioData = (() => {
 })();
 
 </script>
-  <script>
+  <script src="./shared/client.js"></script>
+<script>
 const COPY_CATALOG = ["，今天","01 咨询套餐","02 提交预约","03 查看预约记录","安排已确认，期待与你在草场相见。","安全优先。马匹偏好不等于最终安排，确认后的结果以工作人员判断为准。","把热爱，变成下一次出发","保存登录资料","保存后，预约会自动带入这份资料。","报名体验","报名未通过","报名已确认","备注","本页面为交互演示，价格、预约与活动数据均为样例。","本页所有数据仅保存在当前浏览器，用于演示。","编辑资料","参考价格","操作未完成，请重试","查看室内套餐","查看详情","查看野骑套餐","充值成功，余额和赠送马豆已到账","充值余额","初次 / 新手","次","从第一堂课开始","从轻松体验到野外骑行，找到适合自己的活动。","打开微信扫一扫添加客服","待安排","待工作人员确认","待确认","到店试穿","到店试穿与购买","到马场前台出示想试的款式。工作人员可协助选尺码，并确认实际价格与库存。","等待工作人员安排","都向自然更近。","方便客服联系确认","该活动暂停报名","该套餐已下架。","跟随教练探索户外路线，按次数预约。","工作人员已联系，请留意后续安排。","购买课时后即可提交预约，马场为你安排骑行。","还没有预约记录。选一个时间，开启下一次骑行。","和骑友一起","活动","活动报名","活动报名成功","活动不存在","寄养服务暂未开放。","价格仅供参考，报名请联系马场客服。","教练简介","教练偏好","教练团队","教练详情","近期活动","看看每匹马的性格和特点。","可安排","可用骑行权益","客服电话待配置","客服二维码待配置","课程分类","课程介绍","课时","课时已准备好","联系方式","联系马场客服登记套餐后，即可选择日期和时段。","联系元宝马场客服，了解课程安排和报名方式。","浏览骑行课程和近期活动，预约骑行，了解教练、马匹与寄养服务。","浏览器无法保存数据，请检查存储权限或清理空间后再试。","马场首页封面","马豆","马豆余额","马匹、教练和备注","马匹寄养","马匹偏好","马匹与教练由马场确认。确认后扣除 1 室内课时或 1 次室外野骑。","马匹资料","每一次出发，","每一次出发，都有记录。","名额已满","模拟充值","昵称（必填）","年龄","骑行安排","骑行服饰与装备","骑行经验","骑行课程","骑行类型","骑行情况","骑行权益","骑行预约","骑行者","骑行装备","请添加客服，了解集合安排和活动详情。","请主动添加客服或致电，确认马匹、教练和骑行安排。","全部","人气推荐","认识马匹","商品图片来自 Equishop，仅供款式参考。款式、价格和库存以马场为准。","商品详情","上午","上一款","室内和室外权益分别计算，马场确认预约后扣减对应余额。","室内骑马","室内骑马课时","室外野骑","室外野骑次数","适合经验","手机号","手机号（必填）","首页","熟练骑手","素材不可用，请在设置中重新上传","素材存储中断","素材已不可用","套餐包含","套餐详情","套餐与充值记录","特点","提交申请后，由马场确认骑行安排。","提交未完成，请检查填写内容","添加微信咨询","图片仅供款式参考，尺码、价格和库存请向马场前台确认。","推荐体验顺序","微信客服二维码","我的","我的骑行","我的预约","下一款","先看款式，到元宝马场试穿选购。","先认识伙伴","先认识骑行伙伴。","先选一个骑行套餐","线上看款，马场试穿选购","线下登记","姓名（必填）","休息中","选好方便的时间，教练会安排合适的马匹。","选择充值金额，马豆将随余额一起到账。","选择日期","选择时段","训练中","演示登录","演示登录资料","演示记录","演示身份已保存","演示数据已重置","野外骑行","已报名","已驳回","已带入登录资料，可在「我的」修改。","已登录演示身份","已结束","已联系","已取消","已确认","已提交，等待工作人员确认安排。","已通过","用于户外路线骑行","用于室内场地教学","由马场推荐","游客体验","有基础","预约","预约记录不存在。","预约骑行","预约申请已提交","预约时可填写教练偏好，具体安排由马场确认。","预约时可选择心仪教练，实际安排由马场确认。","预约下一次骑行","预约详情","元宝马场 H5 演示。课程价格和活动名额均为样例。演示预约保存在当前浏览器。","在室内场地练习，按课时预约。","暂时缺货","暂停报名","暂无购课或充值记录。","暂无活动","暂无开放的课程分类。","暂无套餐","暂无装备","找到你的节奏","这次预约已取消。","这匹马的档案暂不可用。","这位教练的资料暂不可用。","重置所有演示操作，恢复样例数据？","重置演示数据","周二","周六","周日","周三","周四","周五","周一","最终安排","H5 演示版"];
-(() => {
+(async () => {
   'use strict';
+  const shared = location.protocol !== 'file:';
+  const sharedSeed = DemoStore.createInitialState();
+  sharedSeed.account.hours = sharedSeed.account.outdoor = 1;
+  const online = shared ? sharedStore(StudioData.normalize(sharedSeed), true) : null;
+  if (online) {
+    try { await online.start(); }
+    catch (error) {
+      const status = document.createElement('p');
+      status.setAttribute('role', 'alert');
+      status.style.cssText = 'padding:24px;font:16px system-ui';
+      status.textContent = error.message.includes('管理') ? error.message : '共享服务暂时无法连接，请稍后刷新。';
+      document.body.replaceChildren(status); return;
+    }
+  }
   const root = document.querySelector('#studio');
   const dialog = document.querySelector('#editor');
   const notice = document.querySelector('#notice');
@@ -683,6 +698,7 @@ const COPY_CATALOG = ["，今天","01 咨询套餐","02 提交预约","03 查看
     ['gear', '装备展示', ['gearGroups', 'gear', 'pageImages']],
     ['service', '客服与会员', ['support', 'supportStaff', 'rechargeOptions']],
   ];
+  const store = online || StudioData;
   let state;
   let view = 'overview';
   let section = '';
@@ -751,6 +767,7 @@ const COPY_CATALOG = ["，今天","01 咨询套餐","02 提交预约","03 查看
         });
       }
     } finally { URL.revokeObjectURL(url); }
+    if (online) return online.upload(file);
     const ref = `upload:${crypto.randomUUID()}`;
     await mediaRequest('readwrite', store => store.put(file, ref));
     return ref;
@@ -773,6 +790,8 @@ const COPY_CATALOG = ["，今天","01 咨询套餐","02 提交预约","03 查看
   }
 
   function feed(type) {
+    if (online && type === 'member') return Object.entries(state.accounts).map(([id,row]) => ({id, row, title:row.identity?.nickname || row.name, phone:row.identity?.phone, detail:'室内 '+row.hours+' 课时 · 室外 '+row.outdoor+' 次', status:row.opsStatus || 'new'}));
+    if (online && type === 'activity') return state.registrations.map(row => ({id:row.id,row,title:row.signupContact.name,phone:row.signupContact.phone,detail:state.activities.find(a=>a.id===row.activityId)?.title || '',status:row.signupStatus || 'new'})).reverse();
     if (type === 'booking') return state.bookings.map(row => ({ id: row.id, title: row.customer, detail: `${row.date} · ${row.slot} · ${rideTypes[row.type]}`, phone: row.phone, status: row.status === 'cancelled' ? 'closed' : row.status === 'confirmed' ? 'confirmed' : row.opsStatus || 'new', sample: !row.isDemoUser, row })).reverse();
     if (type === 'activity') return state.activities.filter(row => row.signupContact).map(row => ({ id: row.id, title: row.signupContact.name, phone: row.signupContact.phone, detail: row.title, status: row.signupStatus || 'new', row })).reverse();
     if (type === 'member') {
@@ -809,13 +828,13 @@ const COPY_CATALOG = ["，今天","01 咨询套餐","02 提交预约","03 查看
     const metrics = [
       ['booking', '待处理预约', 'calendar-days', bookingCounts[0][1], 'pending'],
       ['activity', '活动报名', 'clipboard-list', feed('activity').length],
-      ['member', '已登记会员', 'user-round', state.account.identity ? 1 : 0],
+      ['member', '已登记会员', 'user-round', online ? Object.values(state.accounts).filter(row => row.identity).length : (state.account.identity ? 1 : 0)],
       ['transaction', '充值与登记', 'receipt', feed('transaction').length],
     ];
     const live = location.protocol !== 'file:';
     return `<div class="overview">
-      <div class="dashboard-heading"><div><h1>运营数据看板</h1><p>本机演示数据 · 累计</p></div>
-        ${live ? '<span class="sync-status">本机联动已启用</span>' : '<span class="sync-status offline">单页预览</span>'}</div>
+      <div class="dashboard-heading"><div><h1>运营数据看板</h1><p>共享演示数据 · 累计</p></div>
+        ${live ? '<span class="sync-status">跨设备同步已启用</span>' : '<span class="sync-status offline">单页预览</span>'}</div>
       <div class="metrics">${metrics.map(([id, label, glyph, count, filter]) => `<button type="button" class="metric" data-inbox="${id}"${filter ? ` data-filter="${filter}"` : ''}><span class="metric-icon">${icon(glyph)}</span><span class="metric-copy"><strong>${count}</strong><span>${label}</span></span></button>`).join('')}</div>
       <section class="dashboard-card" aria-labelledby="booking-summary">
         <div class="dashboard-card__heading"><h2 id="booking-summary">骑行预约</h2><button type="button" class="button ghost" data-inbox="booking">查看预约 ${icon('chevron-right')}</button></div>
@@ -933,6 +952,7 @@ const COPY_CATALOG = ["，今天","01 咨询套餐","02 提交预约","03 查看
     const member = inbox === 'member';
     const facts = [['客户', item.title], ['手机号', item.phone], ['详情', item.detail], ['骑行经验', levels[row.level]], ['偏好马匹', row.preferredHorse], ['偏好教练', row.preferredCoach], ['顾客备注', row.note]];
     if (booking && row.status === 'confirmed') facts.push(['已安排马匹', state.horses.find(horse => horse.id === row.assignedHorse)?.name || row.assignedHorseName], ['已安排教练', state.coaches.find(coach => coach.id === row.assignedCoach)?.name || row.assignedCoachName]);
+    if (member) dialog.dataset.member = id;
     const assign = booking && row.status === 'pending';
     const bookStatuses = { new: '待处理', contacted: '已联系', closed: '取消预约' };
     const statusControl = booking && !assign ? `<p class="subtle">预约状态：${opsStates[item.status]}</p>` : input(pick('opsStatus', '处理标记', booking ? bookStatuses : opsStates), item.status, row);
@@ -995,7 +1015,7 @@ const COPY_CATALOG = ["，今天","01 咨询套餐","02 提交预约","03 查看
         patch[key] = value;
       }
       if (schema.key === 'hero' && previous.mode !== patch.mode && (previous.mode === 'video' || patch.mode === 'video') && !Object.hasOwn(patch, 'media')) patch.media = null;
-      return await StudioData.update(current => {
+      return await store.update(current => {
         const entries = valueOf(schema, current);
         if (!schema.list) {
           current.content[schema.key] = validateRecord(schema, patch, entries, current);
@@ -1009,7 +1029,7 @@ const COPY_CATALOG = ["，今天","01 咨询套餐","02 提交预约","03 查看
         return current;
       });
     } catch (error) {
-      for (const ref of newFiles) mediaRequest('readwrite', store => store.delete(ref)).catch(() => {});
+      for (const ref of newFiles.filter(ref => ref.startsWith('upload:'))) mediaRequest('readwrite', store => store.delete(ref)).catch(() => {});
       throw error;
     }
   }
@@ -1020,7 +1040,7 @@ const COPY_CATALOG = ["，今天","01 咨询套餐","02 提交预约","03 查看
     if (index < 0) throw new Error('该内容已经删除。');
     if (schema.key === 'courseTypes' && current.courses.some(item => item.typeId === id)) throw new Error('此分类下还有套餐。请先移动或删除套餐，也可以直接隐藏分类。');
     if (schema.key === 'gearGroups' && current.content.gear.some(item => item.group === id)) throw new Error('此分组下还有商品。请先移动或删除商品，也可以直接隐藏分组。');
-    if (schema.key === 'activities' && entries[index].signupContact) throw new Error('此活动已有客人报名。请隐藏活动以保留报名记录。');
+    if (schema.key === 'activities' && (entries[index].signupContact || current.registrations?.some(row => row.activityId === id))) throw new Error('此活动已有客人报名。请隐藏活动以保留报名记录。');
     if (schema.key === 'horses' || schema.key === 'coaches') {
       const field = schema.key === 'horses' ? 'assignedHorse' : 'assignedCoach';
       for (const row of current.bookings.filter(item => item[field] === id)) row[`${field}Name`] ??= entries[index].name;
@@ -1041,8 +1061,10 @@ const COPY_CATALOG = ["，今天","01 咨询套餐","02 提交预约","03 查看
       let row = current.bookings.find(item => item.id === id);
       if (!row) throw new Error('预约已不存在。');
       if (confirm) {
+        if (online && row.owner) current.account = current.accounts[row.owner];
         current = DemoStore.confirmBooking(current, id, data.get('horse'), data.get('coach'));
         row = current.bookings.find(item => item.id === id);
+        if (online && row.owner) { current.accounts[row.owner] = current.account; current.account = sharedSeed.account; }
         row.assignedHorseName = current.horses.find(item => item.id === row.assignedHorse)?.name;
         row.assignedCoachName = current.coaches.find(item => item.id === row.assignedCoach)?.name;
       } else if (row.status === 'pending' && status === 'closed') row.status = 'cancelled';
@@ -1054,15 +1076,17 @@ const COPY_CATALOG = ["，今天","01 咨询套餐","02 提交预约","03 查看
       row.assignedStaffName = staffId ? (staff?.name || row.assignedStaffName || '') : '';
       row.opsNote = note;
     } else if (inbox === 'activity') {
-      const activity = current.activities.find(item => item.id === id && item.signupContact);
+      const activity = online ? current.registrations.find(item => item.id === id) : current.activities.find(item => item.id === id && item.signupContact);
       if (!activity) throw new Error('报名已不存在。');
       activity.signupStatus = status;
       activity.opsNote = note;
     } else if (inbox === 'member') {
+      if (online) current.account = current.accounts[id];
       if (String(data.get('nickname')).trim() || String(data.get('phone')).trim()) current = DemoStore.setIdentity(current, Object.fromEntries(data));
       for (const key of ['hours', 'outdoor', 'beans', 'wallet']) current.account[key] = Number(data.get(key));
       current.account.opsStatus = status;
       current.account.opsNote = note;
+      if (online) { current.accounts[id] = current.account; current.account = sharedSeed.account; }
     } else {
       const row = current.transactions.find(item => item.id === id);
       if (!row) throw new Error('记录已不存在。');
@@ -1105,7 +1129,7 @@ const COPY_CATALOG = ["，今天","01 咨询套餐","02 提交预约","03 查看
       const schema = schemaMap.get(control.form.dataset.schema);
       const id = control.form.dataset.id;
       try {
-        state = await StudioData.update(current => deleteRecord(schema, id, current));
+        state = await store.update(current => deleteRecord(schema, id, current));
         finish('已删除并同步');
       } catch (error) { report(error); }
     }
@@ -1126,8 +1150,13 @@ const COPY_CATALOG = ["，今天","01 咨询套餐","02 提交预约","03 查看
     for (const button of form.querySelectorAll('button')) button.disabled = true;
     try {
       if (form.dataset.form === 'edit') state = await saveRecord(form, data);
-      if (form.dataset.form === 'ticket') state = await StudioData.update(current => saveTicket(current, form.dataset.id, data, event.submitter?.value === 'confirm'));
-      if (form.dataset.form === 'offline') state = await StudioData.update(current => DemoStore.recordOfflineCourse(current, data.get('id')));
+      if (form.dataset.form === 'ticket') state = await store.update(current => saveTicket(current, form.dataset.id, data, event.submitter?.value === 'confirm'));
+      if (form.dataset.form === 'offline') state = await store.update(current => {
+        if (!online) return DemoStore.recordOfflineCourse(current, data.get('id'));
+        const owner = dialog.dataset.member;
+        const next = DemoStore.recordOfflineCourse({...current,account:current.accounts[owner]}, data.get('id'));
+        next.accounts[owner] = next.account; next.account = sharedSeed.account; next.transactions.at(-1).owner = owner; return next;
+      });
       finish('已保存并同步');
     } catch (error) { report(error); }
     finally {
@@ -1143,7 +1172,7 @@ const COPY_CATALOG = ["，今天","01 咨询套餐","02 提交预约","03 查看
   });
 
   function refresh() {
-    try { state = StudioData.read(); }
+    try { state = store.read(); }
     catch (error) {
       root.innerHTML = '<div class="shell"><main><h1>运营工作台</h1><p class="empty">当前浏览器无法读取演示数据。请使用启动文件，或检查浏览器是否允许本机网址保存数据。</p></main></div>';
       return;
@@ -1151,6 +1180,7 @@ const COPY_CATALOG = ["，今天","01 咨询套餐","02 提交预约","03 查看
     if (dialog.open) renderAgain = true;
     else render();
   }
+  window.addEventListener('shared-update', refresh);
   window.addEventListener('storage', event => { if (event.key === StudioData.key || event.key === null) refresh(); });
   refresh();
 })();
